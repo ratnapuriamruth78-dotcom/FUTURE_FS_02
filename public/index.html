@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Lead Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Mini CRM</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">All Leads</a>
+                <a href="#">Follow-ups</a>
+                <a href="#">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <h1>Dashboard</h1>
+                <p>Welcome to your Client Lead Management System!</p>
+            </header>
+
+            <section class="lead-section">
+                <div class="section-header">
+    <h2>Manage Your Leads</h2>
+    <button id="addLeadBtn">+ Add New Lead</button>
+</div>
+
+<!-- Add Lead Form -->
+<div id="leadForm" class="lead-form" style="display: none;">
+
+    <h3>Add New Client Lead</h3>
+
+    <input type="text" id="clientName" placeholder="Client Name">
+
+    <input type="email" id="clientEmail" placeholder="Client Email">
+
+    <input type="text" id="clientPhone" placeholder="Phone Number">
+
+    <select id="leadStatus">
+        <option value="New">New</option>
+        <option value="Contacted">Contacted</option>
+        <option value="Interested">Interested</option>
+        <option value="Converted">Converted</option>
+    </select>
+
+    <button id="saveLeadBtn">Save Lead</button>
+
+</div>
+
+<!-- Leads will appear here -->
+<div id="leadList"></div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
