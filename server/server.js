@@ -1,12 +1,17 @@
 
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
+const path = require("path");
+
+require("dotenv").config({ path: "../.env" });
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Connect frontend files
+app.use(express.static(path.join(__dirname, "../public")));
 
 // Register the leads API
 app.use("/api/leads", require("./routes/leads"));
@@ -16,6 +21,7 @@ require("./config/db");
 app.get("/", (req, res) => {
     res.send("CRM Backend Server is Running!");
 });
+
 app.get("/test", (req, res) => {
     res.send("Test route is working!");
 });
