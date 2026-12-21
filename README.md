@@ -1,11 +1,12 @@
-
-# Client Lead Management System (Mini CRM)
+# FUTURE_FS_02 – Client Lead Management System (Mini CRM)
 
 ## Project Overview
 
-The Client Lead Management System is a web-based CRM application developed to help businesses manage and organize their customer leads efficiently.
+The Client Lead Management System is a web-based CRM application developed as part of the Future Interns Full Stack Web Development Internship – Task 2.
 
-Users can add, view, edit, and delete lead information through a simple dashboard. The application uses MySQL to store lead information permanently.
+It helps businesses manage customer leads, track their status, maintain notes, and schedule follow-ups through a simple dashboard.
+
+The application uses MySQL to store lead information permanently.
 
 ## Features
 
@@ -13,8 +14,13 @@ Users can add, view, edit, and delete lead information through a simple dashboar
 - View all saved leads.
 - Edit existing lead information.
 - Delete unwanted leads.
+- Track lead sources such as Website, Instagram, Facebook, and Referral.
+- Manage lead statuses: New, Contacted, and Converted.
+- Add and maintain client notes.
+- Schedule customer follow-ups with dates and details.
+- View scheduled follow-ups separately.
+- Dashboard statistics showing total, new, contacted, and converted leads.
 - Store lead information in a MySQL database.
-- Display lead status.
 
 ## Technologies Used
 
@@ -74,7 +80,11 @@ CREATE TABLE leads (
     email VARCHAR(150) NOT NULL,
     phone VARCHAR(20) NOT NULL,
     status VARCHAR(50) DEFAULT 'New',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    source VARCHAR(100) DEFAULT 'Website',
+    notes TEXT,
+    follow_up_date DATE,
+    follow_up_notes TEXT
 );
 ```
 
@@ -103,6 +113,8 @@ PORT=5000
 
 Replace `your_mysql_password` with your own MySQL password.
 
+**Security note:** Never upload your actual `.env` file or database password to GitHub. The `.env` file should remain excluded through `.gitignore`.
+
 ## Running the Project
 
 Start the backend server using:
@@ -113,7 +125,7 @@ node server/server.js
 
 The backend server runs at:
 
-http://localhost:5000
+http://127.0.0.1:5000
 
 Open the frontend using VS Code Live Server.
 
@@ -128,7 +140,7 @@ Open the frontend using VS Code Live Server.
 
 ## Project Objective
 
-The main objective of this project is to develop a simple customer relationship management system that helps users manage customer information efficiently and understand the integration of frontend, backend, and database technologies.
+The objective of this project is to develop a simple customer relationship management system that helps users manage customer information efficiently and understand the integration of frontend, backend, and database technologies.
 
 ## Author
 
