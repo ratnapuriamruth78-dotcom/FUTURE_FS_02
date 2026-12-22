@@ -3,7 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 
-require("dotenv").config({ path: "../.env" });
+require("dotenv").config({ path: path.join(__dirname, "../.env") });
 
 const app = express();
 
@@ -19,7 +19,7 @@ app.use("/api/leads", require("./routes/leads"));
 require("./config/db");
 
 app.get("/", (req, res) => {
-    res.send("CRM Backend Server is Running!");
+    res.sendFile(path.join(__dirname, "../public/index.html"));
 });
 
 app.get("/test", (req, res) => {

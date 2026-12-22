@@ -17,52 +17,117 @@
             <h2>Mini CRM</h2>
 
             <nav>
-                <a href="#" class="active">Dashboard</a>
+                <a href="#" class="active" id="dashboardLink">Dashboard</a>
                 <a href="#">All Leads</a>
-                <a href="#">Follow-ups</a>
+                <a href="#" id="followUpsLink">Follow-ups</a>
                 <a href="#">Settings</a>
             </nav>
         </aside>
 
         <!-- Main Content -->
         <main class="main-content">
+<header>
+    <h1>Dashboard</h1>
+    <p>Welcome to your Client Lead Management System!</p>
+</header>
+           
+<!-- Dashboard Statistics -->
+<section class="dashboard-stats">
 
-            <header>
-                <h1>Dashboard</h1>
-                <p>Welcome to your Client Lead Management System!</p>
-            </header>
+    <div class="stat-card">
+        <h3>Total Leads</h3>
+        <p id="totalLeads">0</p>
+    </div>
 
-            <section class="lead-section">
+    <div class="stat-card">
+        <h3>New Leads</h3>
+        <p id="newLeads">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Contacted Leads</h3>
+        <p id="contactedLeads">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Converted Leads</h3>
+        <p id="convertedLeads">0</p>
+    </div>
+
+</section>
+
+
+           <section class="lead-section" id="leadSection"></section>
+
                 <div class="section-header">
-    <h2>Manage Your Leads</h2>
-    <button id="addLeadBtn">+ Add New Lead</button>
-</div>
+                    <h2>Manage Your Leads</h2>
+                    <button id="addLeadBtn">+ Add New Lead</button>
+                </div>
 
-<!-- Add Lead Form -->
-<div id="leadForm" class="lead-form" style="display: none;">
+                <!-- Add Lead Form -->
+                <div id="leadForm" class="lead-form" style="display: none;">
 
-    <h3>Add New Client Lead</h3>
+                    <h3>Add New Client Lead</h3>
 
-    <input type="text" id="clientName" placeholder="Client Name">
+                    <input type="text" id="clientName"
+                        placeholder="Client Name">
 
-    <input type="email" id="clientEmail" placeholder="Client Email">
+                    <input type="email" id="clientEmail"
+                        placeholder="Client Email">
 
-    <input type="text" id="clientPhone" placeholder="Phone Number">
+                    <input type="text" id="clientPhone"
+                        placeholder="Phone Number">
 
-    <select id="leadStatus">
-        <option value="New">New</option>
-        <option value="Contacted">Contacted</option>
-        <option value="Interested">Interested</option>
-        <option value="Converted">Converted</option>
-    </select>
+                    <!-- Lead Source -->
+                    <select id="leadSource">
+                        <option value="Website">Website</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Other">Other</option>
+                    </select>
 
-    <button id="saveLeadBtn">Save Lead</button>
+                    <!-- Lead Status -->
+                    <select id="leadStatus">
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Converted">Converted</option>
+                    </select>
+                    <!-- Lead Notes -->
+<textarea
+    id="leadNotes"
+    placeholder="Enter notes about this client">
+</textarea>
 
-</div>
+<!-- Follow-up Date -->
+<label for="followUpDate">Follow-up Date:</label>
+<input type="date" id="followUpDate">
 
-<!-- Leads will appear here -->
-<div id="leadList"></div>
+<!-- Follow-up Notes -->
+<textarea
+    id="followUpNotes"
+    placeholder="Enter follow-up details">
+</textarea>
+
+                    <button id="saveLeadBtn">Save Lead</button>
+
+                </div>
+
+                <!-- Leads will appear here -->
+                <div id="leadList"></div>
+
             </section>
+
+<!-- Follow-ups Section -->
+<section id="followUpsSection" style="display: none;">
+
+    <h2>Client Follow-ups</h2>
+    <p>Manage your scheduled client follow-ups here.</p>
+
+    <div id="followUpsList"></div>
+
+</section>
+
 
         </main>
 
