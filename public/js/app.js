@@ -14,8 +14,7 @@ const totalLeadsElement = document.getElementById("totalLeads");
 const newLeadsElement = document.getElementById("newLeads");
 const contactedLeadsElement = document.getElementById("contactedLeads");
 const convertedLeadsElement = document.getElementById("convertedLeads");
-const API_URL = "http://127.0.0.1:5000/api/leads";
-
+const API_URL = "/api/leads";
 // Show the form
 addLeadBtn.addEventListener("click", function () {
     leadForm.style.display = "block";
